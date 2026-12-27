@@ -79,3 +79,13 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
 .mini h3{margin:0;font-size:1rem}
 @media(max-width:800px){.feature,.feature:nth-child(even){flex-direction:column}.feature .shot{flex:none;height:190px;min-height:0}.feature .body{padding:20px}}
 .feature .shot img[src="restaurant.png"]{object-position:center top}
+
+/* Skills with real logos */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.skill{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border:1px solid var(--line);border-radius:14px;font-size:.82rem;text-align:center;transition:transform .2s}
+.skill:hover{transform:translateY(-4px);border-color:var(--a)}
+.skill img,.skill b{width:42px;height:42px}
+.skill b{display:grid;place-items:center;border-radius:10px;color:#fff;font-size:1.05rem}
+.skill img[src="icons/github.svg"]{background:#fff;border-radius:50%;padding:3px}
+#skills .grid{grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr))}
+#skills .skills{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
