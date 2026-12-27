@@ -44,31 +44,27 @@ body.light h1 span{background-image:linear-gradient(90deg,#0e7490,#4f46e5,#a21ca
 .btn:hover{transform:translateY(-3px);box-shadow:0 0 45px #e879f999}
 .btn.ghost{background:none;border-color:var(--a);color:var(--text);box-shadow:none}
 .social{display:flex;gap:10px;flex-wrap:wrap;font-size:.85rem}
-.social a{border:1px solid var(--line);background:var(--card);padding:5px 14px;border-radius:30px}
-.social a:hover{border-color:var(--b);color:var(--b)}
+.social a{display:block;transition:transform .2s}
+.social a:hover{transform:translateY(-5px)}
 
-/* Photo with rotating ring and floating logos */
-.stage{position:relative;flex:0 0 360px;height:360px}
-.stage::before{content:"";position:absolute;inset:14px;border-radius:50%;background:conic-gradient(#22d3ee,#e879f9,#a3e635,#22d3ee);animation:spin 6s linear infinite;box-shadow:0 0 80px #818cf899}
-.photo{position:absolute;inset:22px;border-radius:50%;border:6px solid var(--bg);overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+/* Arched portrait */
+.stage{position:relative;flex:0 0 340px;margin-right:14px}
+.stage::before{content:"";position:absolute;inset:0;border-radius:200px 200px 28px 28px;border:2px solid var(--a);transform:translate(18px,18px)}
+.stage::after{content:"";position:absolute;inset:0;border-radius:200px 200px 28px 28px;background:var(--grad);filter:blur(30px);opacity:.45;z-index:-1}
+.frame{position:relative;aspect-ratio:4/5;border-radius:200px 200px 28px 28px;overflow:hidden;padding:5px;background:var(--grad)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;border-radius:196px 196px 24px 24px;transition:transform .6s}
+.stage:hover .frame img{transform:scale(1.05)}
+.badge{position:absolute;left:-30px;bottom:26px;display:grid;padding:12px 20px;border-radius:18px;background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 12px 30px #0007;line-height:1.4}
+.badge span{font-size:.8rem;color:var(--a)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.orb{position:absolute;width:62px;height:62px;display:grid;place-items:center;border-radius:18px;background:var(--solid);border:1px solid var(--line);box-shadow:0 10px 30px #0006;animation:float 4s ease-in-out infinite}
-.orb img{width:36px;height:36px}
-.o1{top:10px;left:0}.o2{top:-6px;right:40px;animation-delay:-1s!important}.o3{top:45%;right:-22px;animation-delay:-2s!important}.o4{bottom:0;right:44px;animation-delay:-3s!important}.o5{bottom:42px;left:-16px;animation-delay:-1.6s!important}
-@keyframes float{50%{transform:translateY(-14px) rotate(6deg)}}
 
-/* Moving logo strip and counters */
-.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--card);padding:16px 0;transform:rotate(-1.5deg) scale(1.02)}
-.marquee div{display:flex;width:max-content;animation:slide 28s linear infinite}
-.marquee span{display:flex;align-items:center;gap:10px;margin-right:56px;font-weight:700;font-size:1.1rem;white-space:nowrap}
-.marquee img{width:30px;height:30px}
-.marquee img[src="icons/github.svg"],.skill img[src="icons/github.svg"]{background:#fff;border-radius:50%;padding:2px}
-@keyframes slide{to{transform:translateX(-50%)}}
-.stats{max-width:1100px;margin:60px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.stats div{text-align:center;padding:22px 8px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
-.stats b{display:block;font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stats span{color:var(--muted);font-size:.85rem}
+/* Brand logos */
+.brand{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;font-style:normal}
+.brand svg{width:23px;height:23px;fill:#fff}
+.brand.github{background:#24292f;border:1px solid #ffffff33}
+.brand.linkedin{background:#0a66c2}
+.brand.gmail{background:#fff;border:1px solid #0002}.brand.gmail svg{fill:#ea4335}
+.brand.instagram{background:linear-gradient(45deg,#f9ce34,#ee2a7b 50%,#6228d7)}
 
 /* Headings and cards */
 .title{font-size:clamp(2.2rem,7vw,4rem);text-align:center;margin-bottom:42px;text-transform:uppercase;letter-spacing:-1px;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -142,8 +138,8 @@ footer{text-align:center;padding:36px;color:var(--muted);border-top:1px solid va
  nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;padding:16px;background:var(--solid);border:1px solid var(--line);border-radius:22px}
  nav.open{display:flex}
  .hero{flex-direction:column-reverse;text-align:center;justify-content:center;padding-top:40px}
- .stage{flex:none;width:270px;height:270px}
- .orb{width:50px;height:50px;border-radius:14px}.orb img{width:28px;height:28px}
+ .stage{flex:none;width:min(270px,80%);margin:0}
+ .badge{left:-14px;bottom:14px}
  .lead{margin:auto}.actions,.social{justify-content:center}
  .contact{grid-template-columns:1fr}
  .feature,.feature:nth-child(even){flex-direction:column}
@@ -151,3 +147,13 @@ footer{text-align:center;padding:36px;color:var(--muted);border-top:1px solid va
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 main{overflow-x:clip}
+
+/* Smaller contact box */
+.contact{grid-template-columns:300px 420px;justify-content:center;gap:20px}
+.contact form{padding:20px;gap:10px}
+.contact input,.contact textarea{padding:8px 12px;border-radius:10px;font-size:.9rem}
+.contact .btn{padding:9px 24px;justify-self:start}
+.contact .cinfo{padding:10px 14px}.contact .brand{width:40px;height:40px}
+@media(max-width:900px){.contact{grid-template-columns:minmax(0,420px)}}
+.tags span.t-node{background:#3c873a;color:#fff}.tags span.t-sql{background:#00618a;color:#fff}
+.shot img[src="qr-restaurant.png"]{object-position:center}
