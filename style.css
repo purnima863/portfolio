@@ -61,3 +61,21 @@ footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid va
  .lead{margin:auto}.actions,.social{justify-content:center}
  .featured{flex-direction:column}.featured .shot{flex:none;height:200px;min-height:0}
 }
+
+/* Project showcase */
+.showcase{display:grid;gap:30px}
+.feature{display:flex;padding:0;overflow:hidden}
+.feature:nth-child(even){flex-direction:row-reverse}
+.feature .shot{flex:1.2;height:auto;min-height:280px}
+.feature .body{flex:1;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.feature small{color:var(--b);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.feature .link{margin-top:0}
+.feature:hover,.mini:hover{border-color:var(--a)}
+.feature:hover img{transform:scale(1.05)}
+.sub{text-align:center;margin:50px 0 22px;font-size:1.4rem}
+.minis{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.mini{display:flex;align-items:center;gap:16px;padding:14px}
+.mini img{width:76px;height:76px;flex:none;object-fit:cover;border-radius:12px}
+.mini h3{margin:0;font-size:1rem}
+@media(max-width:800px){.feature,.feature:nth-child(even){flex-direction:column}.feature .shot{flex:none;height:190px;min-height:0}.feature .body{padding:20px}}
+.feature .shot img[src="restaurant.png"]{object-position:center top}
